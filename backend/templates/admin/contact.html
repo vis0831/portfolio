@@ -1,0 +1,134 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Manage Contact{% endblock %}
+{% block page_title %}Manage Contact Information{% endblock %}
+
+{% block extra_css %}
+<style>
+    .contact-form-container {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+    .form-card {
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+    .form-group {
+        margin-bottom: 20px;
+    }
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #333;
+    }
+    .form-control {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-size: 15px;
+        transition: border-color 0.3s;
+    }
+    .form-control:focus {
+        border-color: #00A19B;
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(0, 161, 155, 0.1);
+    }
+    .btn-save {
+        background: #00A19B;
+        color: white;
+        padding: 12px 25px;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+    .btn-save:hover {
+        background: #00817c;
+        transform: translateY(-2px);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="contact-form-container">
+    <div class="form-card">
+        <form id="contactForm">
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" class="form-control" value="{{ contact.email if contact else '' }}" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="linkedin_url">LinkedIn Profile URL</label>
+                <input type="url" id="linkedin_url" class="form-control" value="{{ contact.linkedin_url if contact else '' }}">
+            </div>
+            
+            <div class="form-group">
+                <label for="github_url">GitHub Profile URL</label>
+                <input type="url" id="github_url" class="form-control" value="{{ contact.github_url if contact else '' }}">
+            </div>
+            
+            <div class="form-group">
+                <label for="location">Location</label>
+                <input type="text" id="location" class="form-control" value="{{ contact.location if contact else '' }}">
+            </div>
+            
+            <div class="form-group">
+                <label for="tagline">Short Contact Tagline</label>
+                <textarea id="tagline" class="form-control" rows="3">{{ contact.tagline if contact else '' }}</textarea>
+            </div>
+            
+            <div style="text-align: right;">
+                <button type="submit" class="btn-save">Update Contact Info</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.getElementById('contactForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const data = {
+            email: document.getElementById('email').value,
+            linkedin_url: document.getElementById('linkedin_url').value,
+            github_url: document.getElementById('github_url').value,
+            location: document.getElementById('location').value,
+            tagline: document.getElementById('tagline').value
+        };
+        
+        const submitBtn = e.target.querySelector('button');
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Saving...';
+        
+        try {
+            const response = await fetch('/api/admin/contact', {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(data)
+            });
+            
+            if (response.ok) {
+                showToast('Contact information updated successfully!', 'success');
+            } else {
+                showToast('Failed to update contact information.', 'error');
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            showToast('An error occurred.', 'error');
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Update Contact Info';
+        }
+    });
+</script>
+{% endblock %}

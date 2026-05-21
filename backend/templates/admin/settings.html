@@ -1,0 +1,302 @@
+{% extends "admin/base.html" %}
+
+{% block title %}General Settings{% endblock %}
+{% block page_title %}General Settings{% endblock %}
+
+{% block extra_css %}
+<style>
+    .settings-container {
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .form-section {
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        margin-bottom: 30px;
+    }
+
+    .form-section h3 {
+        margin-bottom: 20px;
+        color: #2c3e50;
+        font-size: 1.2rem;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .toggle-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 20px;
+        margin-top: 20px;
+    }
+
+    .toggle-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px;
+        background: #f8f9fa;
+        border-radius: 10px;
+        border: 1px solid #eee;
+        transition: all 0.3s ease;
+    }
+
+    .toggle-item:hover {
+        border-color: #004643;
+        background: #f0f4f4;
+    }
+
+    .toggle-label {
+        font-weight: 600;
+        color: #34495e;
+    }
+
+    /* Switch Style */
+    .switch {
+        position: relative;
+        display: inline-block;
+        width: 50px;
+        height: 26px;
+    }
+
+    .switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+
+    .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #ccc;
+        transition: .4s;
+        border-radius: 34px;
+    }
+
+    .slider:before {
+        position: absolute;
+        content: "";
+        height: 18px;
+        width: 18px;
+        left: 4px;
+        bottom: 4px;
+        background-color: white;
+        transition: .4s;
+        border-radius: 50%;
+    }
+
+    input:checked + .slider {
+        background-color: #004643;
+    }
+
+    input:checked + .slider:before {
+        transform: translateX(24px);
+    }
+
+    .status-msg {
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 25px;
+        display: none;
+    }
+
+    .status-success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+    .status-error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+
+    .btn-save {
+        background: #004643;
+        color: white;
+        padding: 14px 30px;
+        border: none;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .btn-save:hover {
+        background: #003633;
+        transform: translateY(-2px);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="settings-container">
+    <form id="visibilityForm">
+        <div class="form-section">
+            <h3><i class="fas fa-eye"></i> Section Visibility</h3>
+            <p style="color: #7f8c8d; margin-bottom: 25px;">Toggle visibility for each section on the public website. Hidden sections will also be removed from the navigation bar.</p>
+            
+            <div class="toggle-grid">
+                <div class="toggle-item">
+                    <span class="toggle-label">About Section</span>
+                    <label class="switch">
+                        <input type="checkbox" name="show_about" value="true" {% if content.get('show_about', 'true') == 'true' %}checked{% endif %}>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="toggle-item">
+                    <span class="toggle-label">Experience Section</span>
+                    <label class="switch">
+                        <input type="checkbox" name="show_experience" value="true" {% if content.get('show_experience', 'true') == 'true' %}checked{% endif %}>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="toggle-item">
+                    <span class="toggle-label">Skills Section</span>
+                    <label class="switch">
+                        <input type="checkbox" name="show_skills" value="true" {% if content.get('show_skills', 'true') == 'true' %}checked{% endif %}>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="toggle-item">
+                    <span class="toggle-label">Projects Section</span>
+                    <label class="switch">
+                        <input type="checkbox" name="show_projects" value="true" {% if content.get('show_projects', 'true') == 'true' %}checked{% endif %}>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="toggle-item">
+                    <span class="toggle-label">Contact Section</span>
+                    <label class="switch">
+                        <input type="checkbox" name="show_contact" value="true" {% if content.get('show_contact', 'true') == 'true' %}checked{% endif %}>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <button type="submit" class="btn-save" id="saveBtn">
+            <i class="fas fa-save"></i> Save Visibility Settings
+        </button>
+    </form>
+
+    <form id="resumeForm" style="margin-top: 30px;">
+        <div class="form-section">
+            <h3><i class="fas fa-file-pdf"></i> Resume Management</h3>
+            <p style="color: #7f8c8d; margin-bottom: 25px;">Upload a professional PDF resume. This will appear as a Floating Action Button on the live site.</p>
+            
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; font-weight: 600; margin-bottom: 10px;">Select Resume File (.pdf)</label>
+                <input type="file" id="resumeFile" accept=".pdf" style="padding: 10px; border: 1px solid #ddd; border-radius: 5px; width: 100%; max-width: 400px;">
+                <p style="color: #95a5a6; font-size: 0.85rem; margin-top: 5px;">Max file size: 5MB</p>
+            </div>
+
+            {% if content.get('resume_file') %}
+            <div style="margin-bottom: 20px; padding: 15px; background: #e8f4f8; border-left: 4px solid #3498db; border-radius: 4px;">
+                <p style="margin: 0; color: #2980b9;">
+                    <i class="fas fa-check-circle"></i> Current Resume: 
+                    <a href="{{ content.get('resume_file') }}" target="_blank" style="font-weight: bold; color: #2980b9; text-decoration: underline;">View File</a>
+                </p>
+            </div>
+            {% endif %}
+            
+            <button type="submit" class="btn-save" id="saveResumeBtn">
+                <i class="fas fa-upload"></i> Upload Resume
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Visibility Form handler
+    document.getElementById('visibilityForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const saveBtn = document.getElementById('saveBtn');
+        const data = {};
+
+        const toggles = ['show_about', 'show_experience', 'show_skills', 'show_projects', 'show_contact'];
+        toggles.forEach(id => {
+            data[id] = e.target.querySelector(`[name="${id}"]`).checked ? 'true' : 'false';
+        });
+
+        saveBtn.disabled = true;
+        saveBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+
+        try {
+            const response = await fetch('/api/admin/content', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(data)
+            });
+
+            if (response.ok) {
+                showToast('Visibility settings saved successfully!', 'success');
+            } else {
+                throw new Error('Failed to save settings');
+            }
+        } catch (error) {
+            showToast(error.message, 'error');
+        } finally {
+            saveBtn.disabled = false;
+            saveBtn.innerHTML = '<i class="fas fa-save"></i> Save Visibility Settings';
+        }
+    });
+
+    // Resume Form handler
+    document.getElementById('resumeForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fileInput = document.getElementById('resumeFile');
+        const file = fileInput.files[0];
+        
+        if (!file) {
+            showToast('Please select a file to upload.', 'error');
+            return;
+        }
+
+        if (file.type !== 'application/pdf') {
+            showToast('Only PDF files are allowed.', 'error');
+            return;
+        }
+
+        if (file.size > 5 * 1024 * 1024) {
+            showToast('File is too large. Max size is 5MB.', 'error');
+            return;
+        }
+
+        const btn = document.getElementById('saveResumeBtn');
+        const originalText = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Uploading...';
+
+        const formData = new FormData();
+        formData.append('resume_file', file);
+
+        try {
+            const response = await fetch('/api/admin/resume', {
+                method: 'POST',
+                body: formData
+            });
+
+            const result = await response.json();
+
+            if (response.ok) {
+                showToast('Resume uploaded successfully!', 'success');
+                setTimeout(() => location.reload(), 1500); // Reload to show the link
+            } else {
+                throw new Error(result.error || 'Failed to upload resume');
+            }
+        } catch (error) {
+            showToast(error.message, 'error');
+        } finally {
+            btn.disabled = false;
+            btn.innerHTML = originalText;
+        }
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,649 @@
+/* ==================== CSS ANIMATIONS ==================== */
+/* Minimal CSS animations - Primary animations are in JS/GSAP */
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fadeOut {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-60px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(60px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes scaleUp {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+@keyframes floatSlow {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+@keyframes glow {
+    0%, 100% {
+        text-shadow: 0 0 10px rgba(153, 0, 17, 0.3);
+        opacity: 0.9;
+    }
+    50% {
+        text-shadow: 0 0 20px rgba(153, 0, 17, 0.6);
+        opacity: 1;
+    }
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes swing {
+    20%, 50%, 80%, 100% {
+        transform: rotate(0deg);
+    }
+    40% {
+        transform: rotate(5deg);
+    }
+    60% {
+        transform: rotate(-5deg);
+    }
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    25% {
+        transform: scale(1.1);
+    }
+    50% {
+        transform: scale(1);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -1000px 0;
+    }
+    100% {
+        background-position: 1000px 0;
+    }
+}
+
+@keyframes typewriter {
+    from {
+        width: 0;
+    }
+    to {
+        width: 100%;
+    }
+}
+
+@keyframes blinkCaret {
+    0%, 49%, 100% {
+        border-color: transparent;
+    }
+    50%, 99% {
+        border-color: currentColor;
+    }
+}
+
+@keyframes tilt {
+    0%, 100% {
+        transform: rotateX(0deg) rotateY(0deg);
+    }
+    50% {
+        transform: rotateX(5deg) rotateY(-5deg);
+    }
+}
+
+@keyframes gradientShift {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(100px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-100px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* ==================== UTILITY ANIMATION CLASSES ==================== */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+}
+
+.reveal-active {
+    animation: fadeInUp 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.reveal-stagger {
+    animation: fadeInUp 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.hover-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-lift:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+.hover-glow {
+    transition: all 0.3s ease;
+}
+
+.hover-glow:hover {
+    text-shadow: 0 0 20px rgba(153, 0, 17, 0.5);
+}
+
+.float-animation {
+    animation: float 6s ease-in-out infinite;
+}
+
+.bounce-animation {
+    animation: bounce 2s ease-in-out infinite;
+}
+
+.pulse-animation {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.glow-animation {
+    animation: glow 3s ease-in-out infinite;
+}
+
+.parallax-element {
+    will-change: transform;
+}
+
+.glass-effect {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-effect-dark {
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ==================== SCROLL TRIGGER BASE ==================== */
+
+.scroll-trigger {
+    opacity: 0;
+}
+
+.scroll-trigger-animate {
+    animation: fadeInUp 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.scroll-parallax {
+    will-change: transform;
+}
+
+.stagger-1 { --stagger-delay: 0.1s; }
+.stagger-2 { --stagger-delay: 0.2s; }
+.stagger-3 { --stagger-delay: 0.3s; }
+.stagger-4 { --stagger-delay: 0.4s; }
+.stagger-5 { --stagger-delay: 0.5s; }
+.stagger-6 { --stagger-delay: 0.6s; }
+
+/* ==================== TEXT ANIMATIONS ==================== */
+
+.text-reveal {
+    opacity: 0;
+}
+
+.text-reveal-active {
+    animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.type-animation {
+    border-right: 3px solid currentColor;
+    animation: typewriter 3.5s steps(40, end), blinkCaret 0.75s step-end infinite;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+/* ==================== COMPONENT ANIMATIONS ==================== */
+
+.card-hover {
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.card-hover:hover {
+    transform: translateY(-8px) scale(1.02);
+}
+
+.button-ripple {
+    position: relative;
+    overflow: hidden;
+}
+
+.button-ripple::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s ease-out;
+}
+
+.button-ripple:active::after {
+    width: 300px;
+    height: 300px;
+}
+
+/* ==================== LOADING ANIMATIONS ==================== */
+
+.skeleton {
+    background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.1) 0%,
+        rgba(255, 255, 255, 0.2) 50%,
+        rgba(255, 255, 255, 0.1) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+}
+
+.shimmer-animation {
+    animation: shimmer 2s infinite;
+}
+
+/* ==================== TRANSITION UTILITIES ==================== */
+
+.smooth-transition {
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.fast-transition {
+    transition: all 0.2s ease;
+}
+
+.slow-transition {
+    transition: all 0.6s ease-in-out;
+}
+
+/* ==================== 3D EFFECTS ==================== */
+
+.perspective {
+    perspective: 1000px;
+}
+
+.flip-card {
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+.flip-card:hover {
+    transform: rotateY(180deg);
+}
+
+/* ==================== SPECIAL EFFECTS ==================== */
+
+.neon-text {
+    text-shadow: 0 0 10px #990011, 0 0 20px #990011;
+}
+
+.soft-shadow {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.hard-shadow {
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+.inset-shadow {
+    box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.1), inset 0 -2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* ==================== GRADIENT ANIMATIONS ==================== */
+
+.gradient-animate {
+    background-size: 200% 200%;
+    animation: gradientShift 3s ease infinite;
+}
+
+/* ==================== INTERSECTION OBSERVER HELPERS ==================== */
+
+.fade-in-element {
+    opacity: 0;
+}
+
+.fade-in-element.in-view {
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.scale-in-element {
+    opacity: 0;
+    transform: scale(0.9);
+}
+
+.scale-in-element.in-view {
+    animation: scaleIn 0.8s ease-out forwards;
+}
+
+/* ==================== PAGE TRANSITION ANIMATIONS ==================== */
+
+.page-enter {
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+.page-exit {
+    animation: fadeOut 0.6s ease-in-out;
+}
+
+/* ==================== PERFORMANCE OPTIMIZATION ==================== */
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ==================== SECTION SEPARATION ANIMATIONS ==================== */
+
+.section-divider {
+    height: 2px;
+    background: linear-gradient(90deg, transparent, currentColor, transparent);
+    opacity: 0.3;
+    margin: 4rem 0;
+}
+
+.wave-divider {
+    height: 100px;
+    background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.1));
+}
+
+/* ==================== MICRO-INTERACTION ANIMATIONS ==================== */
+
+.link-hover {
+    position: relative;
+    text-decoration: none;
+}
+
+.link-hover::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: currentColor;
+    transition: width 0.3s ease;
+}
+
+.link-hover:hover::after {
+    width: 100%;
+}
+
+/* ==================== CURSOR INTERACTION ==================== */
+
+.interactive-element {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.interactive-element:active {
+    transform: scale(0.98);
+}
+
+/* ==================== PREMIUM SCROLL EFFECTS ==================== */
+
+.blur-up {
+    backdrop-filter: blur(10px);
+}
+
+.overflow-hidden {
+    overflow: hidden;
+}
+
+.clip-path-animation {
+    animation: clip-path 0.8s ease-out forwards;
+}
+
+@keyframes clip-path {
+    from {
+        clip-path: polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%);
+    }
+    to {
+        clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+    }
+}
+
+/* ==================== LETTER ANIMATIONS ==================== */
+
+.letter-animate {
+    animation: fadeIn 0.6s ease-out forwards;
+}
+
+.letter-animate:nth-child(1) { animation-delay: 0.1s; }
+.letter-animate:nth-child(2) { animation-delay: 0.2s; }
+.letter-animate:nth-child(3) { animation-delay: 0.3s; }
+.letter-animate:nth-child(4) { animation-delay: 0.4s; }
+.letter-animate:nth-child(5) { animation-delay: 0.5s; }
+
+/* ==================== PREMIUM EASE FUNCTIONS ==================== */
+
+.ease-out-cubic {
+    transition: all 0.5s cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+.ease-out-bounce {
+    transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.ease-in-out-smooth {
+    transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* ==================== LIGHT & SHADOW EFFECTS ==================== */
+
+.glow-effect {
+    filter: drop-shadow(0 0 10px rgba(102, 126, 234, 0.6));
+}
+
+.shadow-effect {
+    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
+}
+
+/* ==================== ACCENT BORDERS ==================== */
+
+.accent-border {
+    border-bottom: 3px solid transparent;
+    border-image: linear-gradient(90deg, var(--primary), var(--secondary)) 1;
+}
+
+.accent-border-top {
+    border-top: 3px solid transparent;
+    border-image: linear-gradient(90deg, var(--primary), var(--secondary)) 1;
+}
+
+/* ==================== FLIP EFFECT ==================== */
+
+@keyframes flipX {
+    from { transform: rotateX(0deg); }
+    to { transform: rotateX(360deg); }
+}
+
+@keyframes flipY {
+    from { transform: rotateY(0deg); }
+    to { transform: rotateY(360deg); }
+}
+
+.flip-x {
+    animation: flipX 0.6s ease-out;
+}
+
+.flip-y {
+    animation: flipY 0.6s ease-out;
+}
+
+/* ==================== DANCE EFFECT ==================== */
+
+@keyframes dance {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    25% { transform: translateY(-5px) rotate(-2deg); }
+    50% { transform: translateY(-10px) rotate(2deg); }
+    75% { transform: translateY(-5px) rotate(-2deg); }
+}
+
+.dance {
+    animation: dance 0.6s ease-in-out;
+}
+
+/* ==================== NEON GLOW ==================== */
+
+.neon {
+    text-shadow: 
+        0 0 10px rgba(102, 126, 234, 0.8),
+        0 0 20px rgba(102, 126, 234, 0.6),
+        0 0 30px rgba(102, 126, 234, 0.4);
+}
+
+/* ==================== WAVE EFFECT ==================== */
+
+@keyframes wave {
+    0% { transform: rotate(0deg); }
+    10% { transform: rotate(14deg); }
+    20% { transform: rotate(-8deg); }
+    30% { transform: rotate(14deg); }
+    40% { transform: rotate(-4deg); }
+    50% { transform: rotate(10deg); }
+    60% { transform: rotate(0deg); }
+    100% { transform: rotate(0deg); }
+}
+
+.wave {
+    animation: wave 0.6s ease-in-out;
+    transform-origin: 70% 70%;
+    display: inline-block;
+}

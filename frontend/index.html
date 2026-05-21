@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sakshi - Premium Portfolio</title>
+    
+    <!-- Meta Tags -->
+    <meta name="description" content="A premium personal portfolio and tribute to an extraordinary individual.">
+    <meta name="keywords" content="portfolio, personal, tribute, premium, elegant">
+    <meta name="author" content="Premium Portfolio">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50' y='75' font-size='60' text-anchor='middle' font-weight='bold' fill='%23333'%3ES%3C/text%3E%3C/svg%3E">
+    
+    <!-- Google Fonts - Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Magra:wght@400;700&family=Tourney:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant:wght@400;600;700&family=Playfair+Display:wght@400;600;700&family=Lora:wght@400;600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loader"></div>
+        <p>Loading...</p>
+    </div>
+
+    <!-- Navigation - FIXED NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <span class="logo-text">Sakshi</span>
+                </div>
+                
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#hero" class="nav-link">Home</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#education" class="nav-link">Education</a></li>
+                    <li><a href="#experience" class="nav-link">Experience</a></li>
+                    <li><a href="#skills" class="nav-link">Skills</a></li>
+                    <li><a href="#projects" class="nav-link">Projects</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+
+                <div class="nav-controls">
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="hamburger" id="hamburger">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Section 1: Hero -->
+    <section id="hero" class="hero-section" data-color-bg="#F5F6F7" data-color-accent="#2F2F33">
+        <div class="section-bg hero-bg"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Sakshi</h1>
+                <p class="hero-subtitle">Full Stack Developer</p>
+                <p class="hero-description">Building elegant, scalable web applications and digital experiences</p>
+                <a href="#about" class="scroll-indicator" style="text-decoration: none;">
+                    <span>Explore</span>
+                    <i class="fas fa-arrow-down"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Story / About -->
+    <section id="about" class="story-section" data-color-bg="#E4DDD3" data-color-accent="#00A19B">
+        <div class="section-bg story-bg"></div>
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">About Me</h2>
+                <div class="header-accent"></div>
+            </div>
+            
+            <div class="story-grid">
+                <div class="story-card">
+                    <div class="story-card-header">Journey</div>
+                    <p class="story-text">
+                        A passionate developer with a strong foundation in modern web technologies. I thrive on solving complex problems and creating intuitive, user-centric interfaces.
+                    </p>
+                </div>
+                
+                <div class="story-card">
+                    <div class="story-card-header">Philosophy</div>
+                    <p class="story-text">
+                        Writing clean, maintainable code is just the beginning. I believe in continuous learning and building software that scales beautifully and performs efficiently.
+                    </p>
+                </div>
+                
+                <div class="story-card">
+                    <div class="story-card-header">Impact</div>
+                    <p class="story-text">
+                        From designing database schemas to optimizing frontend performance, my goal is to deliver robust solutions that drive business value and improve user experiences.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Education (Vertical Timeline) -->
+    <section id="education" class="education-section" data-color-bg="#004643" data-color-accent="#00A19B">
+        <div class="section-bg education-bg"></div>
+        <div id="education-inject-point">
+            <!-- JS injects education container here -->
+        </div>
+    </section>
+
+    <!-- Section 3: Memories / Moments -> Experience -->
+    <section id="experience" class="moments-section" data-color-bg="#2E1F26" data-color-accent="#C87740">
+        <div class="section-bg moments-bg"></div>
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Experience</h2>
+                <div class="header-accent"></div>
+            </div>
+            
+            <div class="moments-timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3 class="moment-title">Senior Frontend Developer</h3>
+                        <p>Leading UI architecture and performance optimization for scalable enterprise applications.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3 class="moment-title">Full Stack Engineer</h3>
+                        <p>Developed robust backend APIs and integrated them with modern React frontends.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3 class="moment-title">UI/UX Designer</h3>
+                        <p>Created wireframes, prototypes, and user flows to improve application usability.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3 class="moment-title">Software Developer Intern</h3>
+                        <p>Assisted in the development of core features and wrote comprehensive unit tests.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Highlights / Qualities -> Skills -->
+    <section id="skills" class="highlights-section" data-color-bg="#F7F7FF" data-color-accent="#27187E">
+        <div class="section-bg highlights-bg"></div>
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Technical Skills</h2>
+                <div class="header-accent"></div>
+            </div>
+
+            <div class="skill-filters">
+                <button class="skill-filter-btn active" data-filter="All">All</button>
+            </div>
+            
+            <div id="skills-container" class="qualities-grid">
+                <!-- Skills data will be dynamically injected here by main.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: Gallery -> Projects -->
+    <section id="projects" class="gallery-section" data-color-bg="#004643" data-color-accent="#F0EDE5">
+        <div class="section-bg gallery-bg"></div>
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Projects Gallery</h2>
+                <div class="header-accent"></div>
+            </div>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <div class="gallery-image" style="background: linear-gradient(135deg, #D4A574 0%, #A0826D 100%);"></div>
+                    <p class="gallery-caption">E-Commerce Platform</p>
+                </div>
+                
+                <div class="gallery-item">
+                    <div class="gallery-image" style="background: linear-gradient(135deg, #88B4B8 0%, #6E9AA0 100%);"></div>
+                    <p class="gallery-caption">Fintech Dashboard</p>
+                </div>
+                
+                <div class="gallery-item">
+                    <div class="gallery-image" style="background: linear-gradient(135deg, #D9C4B0 0%, #B8A096 100%);"></div>
+                    <p class="gallery-caption">AI Chat Application</p>
+                </div>
+                
+                <div class="gallery-item">
+                    <div class="gallery-image" style="background: linear-gradient(135deg, #A69B8D 0%, #8C8176 100%);"></div>
+                    <p class="gallery-caption">Social Media Analytics</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 6: Message -> Contact -->
+    <section id="contact" class="message-section" data-color-bg="#381932" data-color-accent="#FFF3E6">
+        <div class="section-bg message-bg"></div>
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Get In Touch</h2>
+                <div class="header-accent"></div>
+            </div>
+            
+            <div class="contact-card">
+                <!-- Populated by main.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Contact Form -->
+    <section id="contact-form" class="contact-form-section" data-color-bg="#1a1a2e" data-color-accent="#00A19B">
+        <div class="section-bg contact-form-bg"></div>
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" style="color: #F0EDE5;">Send a Message</h2>
+                <div class="header-accent" style="background: #00A19B;"></div>
+            </div>
+            
+            <div class="form-wrapper">
+                <form id="portfolioContactForm" class="contact-form">
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" name="name" placeholder="John Doe" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="john@example.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Your Message</label>
+                        <textarea id="message" name="message" rows="5" placeholder="How can I help you?" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">
+                        <span>Send Message</span>
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 7: Closing / Footer -->
+    <section id="closing" class="closing-section" data-color-bg="#F5F6F7" data-color-accent="#2F2F33">
+        <div class="section-bg closing-bg"></div>
+        <div class="container">
+            <div class="closing-content">
+                <h2 class="closing-title">Thank You</h2>
+                <p class="closing-subtitle">Let's connect and build something</p>
+                <div class="closing-footer">
+                    <p>Building digital experiences that matter.</p>
+                    <p style="margin-top: 2rem; opacity: 0.7; font-size: 0.9rem;">© 2024 Sakshi's Portfolio. Crafted with intention.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating Action Button for Resume -->
+    <div id="resume-fab" class="resume-fab" style="display: none; cursor: pointer;">
+        <i class="fas fa-file-download"></i>
+        <span class="resume-fab-text">Download Resume</span>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="js/utils.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/animations.js"></script>
+</body>
+</html>

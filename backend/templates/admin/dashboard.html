@@ -1,0 +1,51 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="stats-grid">
+    <div class="stat-card">
+        <h3>Total Projects</h3>
+        <div class="value">{{ projects_count }}</div>
+    </div>
+    <div class="stat-card">
+        <h3>Total Skills</h3>
+        <div class="value">{{ skills_count }}</div>
+    </div>
+    <div class="stat-card">
+        <h3>Experience</h3>
+        <div class="value">{{ experience_count }}</div>
+    </div>
+    <div class="stat-card">
+        <h3>Status</h3>
+        <div class="value">
+            {% if db_status %}
+                <span style="color: #27ae60;">✓</span>
+            {% else %}
+                <span style="color: #e74c3c;">❌</span>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <h2>Welcome to Your Portfolio Admin Dashboard</h2>
+    <p style="margin-top: 15px; color: #666; line-height: 1.6;">
+        Manage your portfolio content from here. You can add, edit, and delete projects, skills, and experience entries.
+        The changes will be reflected on your public portfolio immediately.
+    </p>
+    
+    <div style="margin-top: 30px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px;">
+        <a href="/secure-access-gateway-sakshi/projects" class="btn btn-primary" style="text-decoration: none; display: block; text-align: center;">
+            Manage Projects
+        </a>
+        <a href="/secure-access-gateway-sakshi/skills" class="btn btn-primary" style="text-decoration: none; display: block; text-align: center;">
+            Manage Skills
+        </a>
+        <a href="/secure-access-gateway-sakshi/experience" class="btn btn-primary" style="text-decoration: none; display: block; text-align: center;">
+            Manage Experience
+        </a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,358 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Manage Skills{% endblock %}
+{% block page_title %}Manage Skills{% endblock %}
+
+{% block extra_css %}
+<style>
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+    }
+
+    .modal-content {
+        background-color: white;
+        margin: 10% auto;
+        padding: 30px;
+        border-radius: 12px;
+        width: 90%;
+        max-width: 500px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: 600;
+        color: #333;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        font-size: 14px;
+    }
+
+    .close {
+        color: #aaa;
+        float: right;
+        font-size: 28px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .close:hover {
+        color: #000;
+    }
+
+    .modal-header {
+        margin-bottom: 20px;
+        border-bottom: 1px solid #eee;
+        padding-bottom: 15px;
+    }
+
+    .modal-footer {
+        margin-top: 20px;
+        text-align: right;
+        border-top: 1px solid #eee;
+        padding-top: 20px;
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 5px;
+    }
+
+    .btn-small {
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+
+    .skills-by-category {
+        margin-bottom: 30px;
+    }
+
+    .category-title {
+        font-size: 18px;
+        font-weight: 700;
+        color: #667eea;
+        margin-bottom: 15px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #667eea;
+    }
+
+    .skill-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px;
+        background: #f9f9f9;
+        border-radius: 8px;
+        margin-bottom: 10px;
+    }
+
+    .skill-info {
+        flex: 1;
+        display: flex;
+        align-items: center;
+    }
+
+    .skill-name {
+        font-weight: 600;
+        margin-bottom: 0;
+    }
+
+    .skill-proficiency {
+        font-size: 12px;
+        color: #999;
+        margin-left: 10px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 20px;">
+    <button onclick="openSkillModal()" class="btn btn-primary">Add New Skill</button>
+</div>
+
+<div class="card">
+    {% if skills %}
+    {% set grouped_skills = {} %}
+    {% for skill in skills %}
+    {% set cat = grouped_skills.setdefault(skill.category, []) %}
+    {% set _ = cat.append(skill) %}
+    {% endfor %}
+
+    {% for category, category_skills in grouped_skills.items() %}
+    <div class="skills-by-category">
+        <div class="category-title">{{ category }}</div>
+        {% for skill in category_skills %}
+        <div class="skill-item">
+            <div class="skill-info">
+                <span class="star-container" data-id="{{ skill.id }}" onclick="toggleFeatured(this)"
+                    style="cursor:pointer; margin-right: 10px; display: inline-flex; align-items: center;">
+                    {% if skill.is_featured %}
+                    <svg class="star-icon" width="20" height="20" viewBox="0 0 24 24" fill="#FFD700"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                    </svg>
+                    {% else %}
+                    <svg class="star-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFD700"
+                        stroke-width="2" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                    </svg>
+                    {% endif %}
+                </span>
+                <span class="skill-name">{{ skill.name }}</span>
+                <span class="skill-proficiency">Proficiency: {{ skill.proficiency }}%</span>
+            </div>
+            <div class="action-buttons">
+                <button class="btn btn-secondary btn-small" data-id="{{ skill.id }}" data-name="{{ skill.name|escape }}"
+                    data-category="{{ skill.category|escape }}" data-proficiency="{{ skill.proficiency }}"
+                    data-icon="{{ skill.icon|escape }}" onclick="handleEditClick(this)">
+                    Edit
+                </button>
+                <button class="btn btn-danger btn-small" data-id="{{ skill.id }}"
+                    onclick="deleteSkill(this.getAttribute('data-id'))">Delete</button>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endfor %}
+    {% else %}
+    <p style="color: #999;">No skills yet. Add your first skill!</p>
+    {% endif %}
+</div>
+
+<div id="skillModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle">Add New Skill</h2>
+        </div>
+
+        <form id="skillForm">
+            <input type="hidden" id="skill_id" name="skill_id">
+            <div class="form-group">
+                <label for="name">Skill Name *</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="category">Category *</label>
+                <select id="category" name="category" required>
+                    <option value="">Select Category</option>
+                    <option value="Frontend">Frontend</option>
+                    <option value="Backend">Backend</option>
+                    <option value="Database">Database</option>
+                    <option value="Tools">Tools</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="proficiency">Proficiency (0-100)</label>
+                <input type="number" id="proficiency" name="proficiency" min="0" max="100" value="80">
+            </div>
+
+            <div class="form-group">
+                <label for="icon">Icon (Font Awesome class or emoji)</label>
+                <input type="text" id="icon" name="icon" placeholder="fab fa-react or 🎯">
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                <button type="submit" class="btn btn-primary">Save Skill</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    let currentSkillId = null;
+
+    const modal = document.getElementById('skillModal');
+    const form = document.getElementById('skillForm');
+
+    function openSkillModal(id = null, name = '', category = '', proficiency = 80, icon = '') {
+        const modalTitle = document.getElementById('modalTitle');
+        const submitBtn = form.querySelector('button[type="submit"]');
+
+        if (id) {
+            modalTitle.textContent = 'Edit Skill';
+            submitBtn.textContent = 'Update Skill';
+            document.getElementById('skill_id').value = id;
+            document.getElementById('name').value = name;
+            document.getElementById('category').value = category;
+            document.getElementById('proficiency').value = proficiency;
+            document.getElementById('icon').value = icon;
+        } else {
+            modalTitle.textContent = 'Add New Skill';
+            submitBtn.textContent = 'Save Skill';
+            form.reset();
+            document.getElementById('skill_id').value = '';
+            document.getElementById('proficiency').value = 80;
+        }
+        modal.style.display = 'block';
+    }
+
+    function closeModal() {
+        modal.style.display = 'none';
+        form.reset();
+    }
+
+    const GOLD_STAR_SVG = `<svg class="star-icon" width="20" height="20" viewBox="0 0 24 24" fill="#FFD700" xmlns="http://www.w3.org/2000/svg"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>`;
+    const EMPTY_STAR_SVG = `<svg class="star-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFD700" stroke-width="2" xmlns="http://www.w3.org/2000/svg"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>`;
+
+    function handleEditClick(btn) {
+        const id = btn.getAttribute('data-id');
+        const name = btn.getAttribute('data-name');
+        const category = btn.getAttribute('data-category');
+        const proficiency = btn.getAttribute('data-proficiency');
+        const icon = btn.getAttribute('data-icon');
+        openSkillModal(id, name, category, proficiency, icon);
+    }
+
+    function toggleFeatured(container) {
+        const skillId = container.getAttribute('data-id');
+        fetch(`/api/admin/skills/${skillId}/toggle_star`, { method: 'PUT' })
+            .then(res => res.json())
+            .then(data => {
+                container.innerHTML = data.is_featured ? GOLD_STAR_SVG : EMPTY_STAR_SVG;
+                showToast(data.is_featured ? 'Skill Featured!' : 'Removed from Featured', 'success');
+            })
+            .catch(err => {
+                console.error('Error:', err);
+                showToast('Error toggling star', 'error');
+            });
+    }
+
+    async function deleteSkill(skillId) {
+        if (!confirm('Are you sure you want to delete this skill?')) return;
+
+        try {
+            const response = await fetch(`/api/admin/skills/${skillId}`, {
+                method: 'DELETE'
+            });
+
+            if (response.ok) {
+                showToast('Skill deleted successfully', 'success');
+                setTimeout(() => location.reload(), 1000);
+            } else {
+                showToast('Failed to delete skill', 'error');
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            showToast('An error occurred', 'error');
+        }
+    }
+
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const skillId = document.getElementById('skill_id').value;
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const originalBtnText = submitBtn.textContent;
+
+        const data = {
+            name: document.getElementById('name').value,
+            category: document.getElementById('category').value,
+            proficiency: parseInt(document.getElementById('proficiency').value),
+            icon: document.getElementById('icon').value
+        };
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Saving...';
+
+        try {
+            const method = skillId ? 'PUT' : 'POST';
+            const url = skillId ? `/api/admin/skills/${skillId}` : '/api/admin/skills';
+
+            const response = await fetch(url, {
+                method,
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+
+            if (response.ok) {
+                showToast(skillId ? 'Skill updated!' : 'Skill added!', 'success');
+                closeModal();
+                setTimeout(() => location.reload(), 1000);
+            } else {
+                const errData = await response.json();
+                showToast(errData.error || 'Failed to save skill', 'error');
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            showToast('Connection error', 'error');
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalBtnText;
+        }
+    });
+
+    window.onclick = (event) => {
+        if (event.target === modal) {
+            closeModal();
+        }
+    };
+</script>
+{% endblock %}

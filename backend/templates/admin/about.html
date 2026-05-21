@@ -1,0 +1,287 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Manage About Section{% endblock %}
+{% block page_title %}Manage About Section{% endblock %}
+
+{% block extra_css %}
+<style>
+    .settings-container {
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .form-section {
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        margin-bottom: 30px;
+    }
+
+    .form-section h3 {
+        margin-bottom: 25px;
+        color: #2c3e50;
+        font-size: 1.25rem;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        border-bottom: 1px solid #eee;
+        padding-bottom: 15px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #34495e;
+    }
+
+    .form-group input, 
+    .form-group textarea {
+        width: 100%;
+        padding: 12px 15px;
+        border: 1.5px solid #e0e0e0;
+        border-radius: 8px;
+        font-size: 1rem;
+    }
+
+    .card-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 20px;
+        margin-top: 20px;
+    }
+
+    .about-card-item {
+        background: #f8f9fa;
+        padding: 20px;
+        border-radius: 10px;
+        border: 1px solid #eee;
+        position: relative;
+    }
+
+    .card-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 15px;
+    }
+
+    .limit-warning {
+        color: #e74c3c;
+        font-size: 0.9rem;
+        margin-top: 10px;
+        display: none;
+    }
+
+    /* Modal Styles */
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+    }
+
+    .modal-content {
+        background-color: white;
+        margin: 10% auto;
+        padding: 30px;
+        border-radius: 12px;
+        width: 500px;
+        max-width: 90%;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="settings-container">
+    <!-- About Section Title -->
+    <div class="form-section">
+        <h3><i class="fas fa-heading"></i> Section Heading</h3>
+        <form id="aboutTitleForm">
+            <div class="form-group">
+                <label>Main Title</label>
+                <input type="text" name="about_main_title" value="{{ content.get('about_main_title', 'About Me') }}" placeholder="e.g. About Me">
+            </div>
+            <button type="submit" class="btn btn-primary" id="saveTitleBtn">Save Heading</button>
+        </form>
+    </div>
+
+    <!-- Manage About Cards -->
+    <div class="form-section">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h3><i class="fas fa-th-large"></i> About Cards</h3>
+            <button onclick="openModal()" class="btn btn-primary" id="addCardBtn">
+                <i class="fas fa-plus"></i> Add New Card
+            </button>
+        </div>
+        
+        <p id="cardCountInfo" style="font-size: 0.9rem;">
+            Current Cards: <strong id="currentCount">{{ cards|length }}</strong> / 6
+        </p>
+        <p id="limitMsg" class="limit-warning">Maximum limit of 6 cards reached.</p>
+
+        <div class="card-list">
+            {% for card in cards %}
+            <div class="about-card-item">
+                <h4 style="margin-bottom: 10px;">{{ card.heading }}</h4>
+                <p style="font-size: 0.9rem; line-height: 1.5;">{{ card.description }}</p>
+                <div class="card-actions">
+                    <button onclick="editCard(this)" data-id="{{ card.id }}" data-heading="{{ card.heading }}" data-description="{{ card.description }}" class="btn btn-small" style="background: #3498db; color: white;">Edit</button>
+                    <button onclick="deleteCard(Number('{{ card.id }}'))" class="btn btn-small" style="background: #e74c3c; color: white;">Delete</button>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<!-- Add/Edit Card Modal -->
+<div id="cardModal" class="modal">
+    <div class="modal-content">
+        <h2 id="modalTitle" style="margin-bottom: 20px;">Add New Card</h2>
+        <form id="cardForm">
+            <input type="hidden" id="card_id" name="card_id">
+            <div class="form-group">
+                <label>Card Heading</label>
+                <input type="text" id="card_heading" name="heading" required placeholder="e.g. My Journey">
+            </div>
+            <div class="form-group">
+                <label>Description</label>
+                <textarea id="card_description" name="description" rows="4" required placeholder="Describe this aspect of your journey..."></textarea>
+            </div>
+            <div style="text-align: right; margin-top: 20px;">
+                <button type="button" onclick="closeModal()" class="btn" style="background: #ccc; margin-right: 10px;">Cancel</button>
+                <button type="submit" class="btn btn-primary" id="modalSaveBtn">Save Card</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    const cardCount = Number('{{ cards|length }}');
+    const addCardBtn = document.getElementById('addCardBtn');
+    const limitMsg = document.getElementById('limitMsg');
+
+    // Update UI based on card count
+    function updateUI() {
+        if (cardCount >= 6) {
+            addCardBtn.disabled = true;
+            addCardBtn.style.opacity = '0.5';
+            addCardBtn.style.cursor = 'not-allowed';
+            limitMsg.style.display = 'block';
+        } else {
+            addCardBtn.disabled = false;
+            addCardBtn.style.opacity = '1';
+            addCardBtn.style.cursor = 'pointer';
+            limitMsg.style.display = 'none';
+        }
+    }
+
+    updateUI();
+
+    // Handle Title Update
+    document.getElementById('aboutTitleForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('saveTitleBtn');
+        const formData = new FormData(e.target);
+        const data = { about_main_title: formData.get('about_main_title') };
+
+        btn.disabled = true;
+        btn.textContent = 'Saving...';
+
+        try {
+            const res = await fetch('/api/admin/content', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+            if (res.ok) showToast('Heading updated successfully!', 'success');
+            else throw new Error('Failed to update heading');
+        } catch (err) {
+            showToast(err.message, 'error');
+        } finally {
+            btn.disabled = false;
+            btn.textContent = 'Save Heading';
+        }
+    });
+
+    // Modal Controls
+    const modal = document.getElementById('cardModal');
+    function openModal() { modal.style.display = 'block'; }
+    function closeModal() {
+        modal.style.display = 'none';
+        document.getElementById('cardForm').reset();
+        document.getElementById('card_id').value = '';
+        document.getElementById('modalTitle').textContent = 'Add New Card';
+    }
+
+    function editCard(btn) {
+        document.getElementById('card_id').value = btn.getAttribute('data-id');
+        document.getElementById('card_heading').value = btn.getAttribute('data-heading');
+        document.getElementById('card_description').value = btn.getAttribute('data-description');
+        document.getElementById('modalTitle').textContent = 'Edit Card';
+        openModal();
+    }
+
+    // Handle Card CRUD
+    document.getElementById('cardForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('modalSaveBtn');
+        const cardId = document.getElementById('card_id').value;
+        const formData = new FormData(e.target);
+        const data = {
+            heading: formData.get('heading'),
+            description: formData.get('description')
+        };
+
+        const url = cardId ? `/api/admin/about_cards/${cardId}` : '/api/admin/about_cards';
+        const method = cardId ? 'PUT' : 'POST';
+
+        btn.disabled = true;
+        btn.textContent = 'Saving...';
+
+        try {
+            const res = await fetch(url, {
+                method: method,
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+            if (res.ok) {
+                showToast(cardId ? 'Card updated!' : 'Card added!', 'success');
+                setTimeout(() => location.reload(), 1000);
+            } else {
+                const errData = await res.json();
+                throw new Error(errData.error || 'Failed to save card');
+            }
+        } catch (err) {
+            showToast(err.message, 'error');
+        } finally {
+            btn.disabled = false;
+            btn.textContent = 'Save Card';
+        }
+    });
+
+    async function deleteCard(id) {
+        if (!confirm('Are you sure you want to delete this card?')) return;
+        try {
+            const res = await fetch(`/api/admin/about_cards/${id}`, { method: 'DELETE' });
+            if (res.ok) {
+                showToast('Card deleted!', 'success');
+                setTimeout(() => location.reload(), 1000);
+            } else throw new Error('Failed to delete card');
+        } catch (err) {
+            showToast(err.message, 'error');
+        }
+    }
+</script>
+{% endblock %}

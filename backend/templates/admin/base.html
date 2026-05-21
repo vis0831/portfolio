@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token }}">
+    <title>{% block title %}Admin Dashboard{% endblock %} - Portfolio</title>
+    <!-- Font Awesome for admin icons (required for hamburger icon) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #F5F6F7;
+            color: #2F2F33;
+        }
+
+        .admin-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 250px;
+            background: #004643;
+            color: #F5F6F7;
+            padding: 30px 20px;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 40px;
+            padding: 15px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        .nav-menu {
+            list-style: none;
+        }
+
+        .nav-item {
+            margin-bottom: 15px;
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            display: block;
+            padding: 12px 15px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        .main-content {
+            flex: 1;
+            margin-left: 250px;
+        }
+
+        .topbar {
+            background: white;
+            padding: 20px 30px;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .topbar h1 {
+            font-size: 24px;
+            color: #2F2F33;
+        }
+
+        .user-menu {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: #004643;
+            color: #F5F6F7;
+        }
+
+        .btn-primary:hover {
+            background: #003633;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #e0e0e0;
+            color: #2F2F33;
+        }
+
+        .btn-secondary:hover {
+            background: #d0d0d0;
+        }
+
+        .btn-danger {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c0392b;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            color: #999;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .stat-card .value {
+            font-size: 32px;
+            font-weight: 700;
+            color: #004643;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        thead {
+            background: #f5f7fa;
+        }
+
+        th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            color: #666;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        tr:hover {
+            background: #fafafa;
+        }
+
+        .flex-grow {
+            flex: 1;
+        }
+
+        /* ==================== HAMBURGER MENU & MOBILE SIDEBAR ==================== */
+
+        .hamburger-btn {
+            display: none;
+            background: transparent !important;
+            border: none !important;
+            font-size: 24px !important;
+            cursor: pointer !important;
+            color: #2F2F33 !important;
+            padding: 8px 12px !important;
+            margin-right: 15px !important;
+            z-index: 10001 !important;
+            align-items: center !important;
+            justify-content: center !important;
+            transition: all 0.3s ease !important;
+        }
+
+        .hamburger-btn:hover {
+            color: #004643 !important;
+            transform: scale(1.1) !important;
+        }
+
+        .hamburger-btn:active {
+            transform: scale(0.95) !important;
+        }
+
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 9998;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .sidebar-overlay.show {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* ==================== RESPONSIVE TABLES ==================== */
+
+        .table-responsive {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin-bottom: 20px;
+        }
+
+        .table-responsive table {
+            min-width: 600px;
+        }
+
+        @media (max-width: 768px) {
+            /* Show hamburger menu */
+            .hamburger-btn {
+                display: inline-flex !important;
+            }
+
+            /* OFF-CANVAS SIDEBAR */
+            .sidebar {
+                width: 250px;
+                position: fixed;
+                left: 0;
+                top: 0;
+                height: 100vh;
+                z-index: 9999;
+                transform: translateX(-100%);
+                transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                overflow-y: auto;
+                padding-top: 70px; /* Account for topbar height */
+            }
+
+            .sidebar.show-sidebar {
+                transform: translateX(0);
+            }
+
+            .logo {
+                font-size: 18px;
+                margin-bottom: 30px;
+            }
+
+            .nav-link {
+                padding: 12px 15px;
+                font-size: 14px;
+            }
+
+            /* MAIN CONTENT FULL WIDTH */
+            .main-content {
+                margin-left: 0 !important;
+                width: 100% !important;
+            }
+
+            .topbar {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 15px 20px;
+            }
+
+            .topbar h1 {
+                font-size: 18px;
+                margin: 0;
+            }
+
+            .user-menu {
+                display: flex;
+                gap: 10px;
+                align-items: center;
+                font-size: 12px;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .card {
+                padding: 15px;
+                margin-bottom: 15px;
+            }
+
+            /* GRID STACKING */
+            .stats-grid {
+                display: grid;
+                grid-template-columns: 1fr !important;
+                gap: 15px !important;
+                margin-bottom: 20px;
+            }
+
+            .stat-card {
+                padding: 20px;
+                margin-bottom: 0;
+            }
+
+            .stat-card h3 {
+                font-size: 12px;
+            }
+
+            .stat-card .value {
+                font-size: 28px;
+            }
+
+            /* Button Grid Stacking */
+            .card > div[style*="grid"] {
+                grid-template-columns: 1fr !important;
+            }
+
+            .btn {
+                padding: 12px 16px;
+                font-size: 14px;
+                width: 100%;
+            }
+
+            .btn-sm {
+                padding: 8px 12px;
+                font-size: 12px;
+            }
+
+            /* TABLE RESPONSIVE */
+            table {
+                font-size: 13px;
+            }
+
+            th, td {
+                padding: 12px 8px;
+            }
+
+            /* Modal adjustments */
+            .modal-content {
+                width: 95vw !important;
+                max-width: 95vw !important;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .topbar h1 {
+                font-size: 16px;
+            }
+
+            .user-menu {
+                flex-direction: column;
+                gap: 8px;
+                font-size: 11px;
+            }
+
+            .content {
+                padding: 15px;
+            }
+
+            .card {
+                padding: 12px;
+            }
+
+            .stat-card {
+                padding: 15px;
+            }
+
+            .stat-card .value {
+                font-size: 24px;
+            }
+
+            table {
+                font-size: 12px;
+            }
+
+            th, td {
+                padding: 10px 6px;
+            }
+        }
+
+        /* Fix for tall modals */
+        .modal {
+            display: none; /* Default state */
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            max-height: 85vh;
+            overflow-y: auto;
+            margin: 5vh auto !important; /* Overrides the 10% auto to keep it nicely centered without clipping */
+        }
+
+        /* Toast Notifications */
+        #toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .toast {
+            min-width: 320px;
+            padding: 16px 20px;
+            border-radius: 12px;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: 500;
+            animation: slideInRight 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            transition: all 0.5s ease;
+            border-left: 6px solid #ccc;
+        }
+
+        .toast-success { border-left-color: #27ae60; background: #f0fff4; color: #155724; }
+        .toast-error { border-left-color: #e74c3c; background: #fff5f5; color: #721c24; }
+        .toast-info { border-left-color: #3498db; background: #f0f9ff; color: #004085; }
+
+        @keyframes slideInRight {
+            from { transform: translateX(110%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .toast.fade-out {
+            transform: translateX(120%);
+            opacity: 0;
+        }
+
+        /* =========================================
+           Admin Dark Mode: Specific Component Overrides
+           ========================================= */
+
+        /* 0. Hamburger Button Dark Mode */
+        body.admin-dark-mode .hamburger-btn {
+            color: #E2E8F0 !important;
+        }
+
+        body.admin-dark-mode .hamburger-btn:hover {
+            color: #00FFCC !important;
+        }
+
+        /* 1. All stubbornly white individual item containers */
+        body.admin-dark-mode .card,
+        body.admin-dark-mode .stat-card,
+        body.admin-dark-mode .experience-item,
+        body.admin-dark-mode .edu-card,
+        body.admin-dark-mode .form-card,
+        body.admin-dark-mode .toggle-item,
+        body.admin-dark-mode .skill-item,
+        body.admin-dark-mode .about-card-item,
+        body.admin-dark-mode .form-section,
+        body.admin-dark-mode .admin-card,
+        body.admin-dark-mode .modal-content {
+            background-color: #1E293B !important;
+            background: #1E293B !important; /* Force override for inline background */
+            border: 1px solid #334155 !important;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4) !important;
+            color: #F8FAFC !important;
+        }
+
+        /* 2. Item Headings & Specific Text colors */
+        body.admin-dark-mode .experience-title,
+        body.admin-dark-mode .experience-company,
+        body.admin-dark-mode .edu-card h4,
+        body.admin-dark-mode .edu-card .institution,
+        body.admin-dark-mode .toggle-label,
+        body.admin-dark-mode .category-title,
+        body.admin-dark-mode .skill-name,
+        body.admin-dark-mode .text-primary,
+        body.admin-dark-mode h4,
+        body.admin-dark-mode h5 {
+            color: #00FFCC !important; /* Techy Cyan for titles */
+        }
+
+        /* 3. Muted / Meta Text (Dates, locations, helper text, and aggressive inline overrides) */
+        body.admin-dark-mode .experience-date,
+        body.admin-dark-mode .edu-card .meta,
+        body.admin-dark-mode .skill-proficiency,
+        body.admin-dark-mode .text-muted,
+        body.admin-dark-mode p[style*="color"],
+        body.admin-dark-mode span[style*="color"],
+        body.admin-dark-mode div[style*="color"],
+        body.admin-dark-mode small,
+        body.admin-dark-mode small[style*="color"],
+        body.admin-dark-mode .form-group small {
+            color: #94A3B8 !important;
+        }
+
+        /* 4. Inputs & Form Controls */
+        body.admin-dark-mode input, 
+        body.admin-dark-mode textarea, 
+        body.admin-dark-mode select,
+        body.admin-dark-mode .form-control,
+        body.admin-dark-mode .form-group input,
+        body.admin-dark-mode .form-group textarea {
+            background-color: #1A1D27 !important;
+            border: 1px solid #363C52 !important;
+            color: #E2E8F0 !important;
+        }
+
+        /* 5. Tables (Messages page) */
+        body.admin-dark-mode .admin-table th {
+            background-color: #1A1D27 !important;
+            color: #00FFCC !important;
+            border-bottom-color: #2B3041 !important;
+        }
+        body.admin-dark-mode .admin-table td {
+            background-color: #232736 !important;
+            border-bottom-color: #2B3041 !important;
+        }
+        body.admin-dark-mode .admin-table tr:hover {
+            background-color: #1E2230 !important;
+        }
+
+        /* 6. Fix Star Icons (Keep them Gold) */
+        body.admin-dark-mode .star-icon,
+        body.admin-dark-mode .star-container svg {
+            fill: #FFD700 !important;
+            stroke: #FFD700 !important;
+        }
+
+        /* 7. General Body & UI Fixes */
+        body.admin-dark-mode {
+            background-color: #151821 !important;
+            color: #E2E8F0 !important;
+        }
+        body.admin-dark-mode .topbar,
+        body.admin-dark-mode .sidebar {
+            background-color: #1A1D27 !important;
+            border-color: #2B3041 !important;
+        }
+        body.admin-dark-mode label {
+            color: #CBD5E1 !important;
+        }
+        body.admin-dark-mode .card-body *:not(.btn):not(i),
+        body.admin-dark-mode .experience-item *:not(.btn):not(i),
+        body.admin-dark-mode .edu-card *:not(.btn):not(i) {
+            color: inherit;
+        }
+
+        /* 8. Button Contrast Fixes */
+        body.admin-dark-mode .btn-primary {
+            background-color: #00A19B !important; /* Brighter teal for dark mode */
+            color: #111111 !important; /* Dark text for contrast */
+            font-weight: 700 !important;
+        }
+        body.admin-dark-mode .btn-secondary {
+            background-color: #334155 !important;
+            color: #F8FAFC !important;
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <div id="toast-container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="toast toast-{{ category }}">
+                        <i class="fas {% if category == 'success' %}fa-check-circle{% elif category == 'error' %}fa-exclamation-circle{% else %}fa-info-circle{% endif %}"></i>
+                        <span>{{ message }}</span>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+
+    <!-- Mobile Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="admin-container">
+        <div class="sidebar">
+            <div class="logo">Admin</div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="/secure-access-gateway-sakshi/dashboard" class="nav-link">Dashboard</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/secure-access-gateway-sakshi/home" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/secure-access-gateway-sakshi/about" class="nav-link">About</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/secure-access-gateway-sakshi/projects" class="nav-link">Projects</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/secure-access-gateway-sakshi/skills" class="nav-link">Skills</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/secure-access-gateway-sakshi/experience" class="nav-link">Experience</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/secure-access-gateway-sakshi/education" class="nav-link">Education</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/secure-access-gateway-sakshi/contact" class="nav-link">Contact</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/secure-access-gateway-sakshi/messages" class="nav-link">Messages</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/secure-access-gateway-sakshi/settings" class="nav-link">Settings</a>
+                </li>
+                <li class="nav-item" style="margin-top: 30px;">
+                    <a href="/secure-access-gateway-sakshi/logout" class="nav-link" style="background: rgba(255, 255, 255, 0.2);">Logout</a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="main-content">
+            <div class="topbar">
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <button class="hamburger-btn" id="hamburgerBtn" title="Toggle Sidebar" aria-label="Toggle Sidebar">
+                        <i class="fas fa-bars" aria-hidden="true"></i>
+                    </button>
+                    <h1>{% block page_title %}Admin Dashboard{% endblock %}</h1>
+                </div>
+                <div class="user-menu">
+                    <button id="admin-theme-toggle" class="btn btn-secondary btn-sm" style="margin-right: 15px;">
+                        🌙 Dark Mode
+                    </button>
+                    <span>Hello, <strong>{{ session.get('admin_username', 'Admin') }}</strong></span>
+                </div>
+            </div>
+
+            <div class="content">
+                {% block content %}{% endblock %}
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* ==================== CSRF FETCH INTERCEPTOR ==================== */
+        // Automatically attach the CSRF token to all outgoing fetch requests
+        (function() {
+            const originalFetch = window.fetch;
+            const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+            
+            window.fetch = async function() {
+                let [resource, config] = arguments;
+                
+                // If it's a request to our API and modifies state, inject the token
+                if (config && ['POST', 'PUT', 'DELETE'].includes(config.method.toUpperCase())) {
+                    config.headers = config.headers || {};
+                    config.headers['X-CSRFToken'] = csrfToken;
+                }
+                
+                return originalFetch(resource, config);
+            };
+        })();
+
+        /* ==================== MOBILE SIDEBAR TOGGLE ==================== */
+        function initMobileSidebar() {
+            const hamburgerBtn = document.getElementById('hamburgerBtn');
+            const sidebar = document.querySelector('.sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            if (!hamburgerBtn) return;
+
+            // Toggle sidebar on hamburger click
+            hamburgerBtn.addEventListener('click', () => {
+                sidebar.classList.toggle('show-sidebar');
+                overlay.classList.toggle('show');
+            });
+
+            // Close sidebar on overlay click
+            overlay.addEventListener('click', () => {
+                sidebar.classList.remove('show-sidebar');
+                overlay.classList.remove('show');
+            });
+
+            // Close sidebar when a nav link is clicked
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    sidebar.classList.remove('show-sidebar');
+                    overlay.classList.remove('show');
+                });
+            });
+
+            // Close sidebar on window resize to desktop
+            window.addEventListener('resize', () => {
+                if (window.innerWidth > 768) {
+                    sidebar.classList.remove('show-sidebar');
+                    overlay.classList.remove('show');
+                }
+            });
+        }
+
+        /* Ensure hamburger icon is visible even if Font Awesome fails to load */
+        function ensureHamburgerIcon() {
+            const btn = document.getElementById('hamburgerBtn');
+            if (!btn) return;
+            const icon = btn.querySelector('i.fas');
+            if (!icon) {
+                // No icon element present — insert fallback
+                btn.textContent = '\u2630'; // ☰
+                return;
+            }
+
+            try {
+                const fontFamily = window.getComputedStyle(icon).getPropertyValue('font-family') || '';
+                // If Font Awesome is not present in computed font-family, use fallback
+                if (!/Font Awesome|FontAwesome|fontawesome/i.test(fontFamily)) {
+                    icon.style.display = 'none';
+                    const fallback = document.createElement('span');
+                    fallback.className = 'hamburger-fallback';
+                    fallback.textContent = '\u2630';
+                    fallback.style.fontSize = '22px';
+                    fallback.style.lineHeight = '1';
+                    fallback.style.display = 'inline-block';
+                    fallback.style.margin = '0';
+                    fallback.style.padding = '0';
+                    fallback.style.color = window.getComputedStyle(btn).color || '#2F2F33';
+                    btn.insertBefore(fallback, btn.firstChild);
+                }
+            } catch (e) {
+                // If any check errors, ensure fallback is present
+                if (icon) icon.style.display = 'none';
+                if (!btn.querySelector('.hamburger-fallback')) {
+                    const fallback = document.createElement('span');
+                    fallback.className = 'hamburger-fallback';
+                    fallback.textContent = '\u2630';
+                    btn.insertBefore(fallback, btn.firstChild);
+                }
+            }
+        }
+
+        function showToast(message, category = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${category}`;
+            
+            // Premium Theme Palettes for Success Toasts
+            const palettes = [
+                { bg: '#00A19B', text: '#F5F6F7', border: '#004643' }, // Teal & Pearl
+                { bg: '#2E1F26', text: '#C87740', border: '#381932' }, // Warm Plum & Caramel
+                { bg: '#27187E', text: '#F7F7FF', border: '#2f2f33' }, // Purple & Lavender
+                { bg: '#004643', text: '#F0EDE5', border: '#00A19B' }, // Dark Teal & Sand
+                { bg: '#381932', text: '#FFF3E6', border: '#2E1F26' }  // Deep Plum & Milk
+            ];
+
+            if (category === 'success') {
+                const theme = palettes[Math.floor(Math.random() * palettes.length)];
+                toast.style.background = theme.bg;
+                toast.style.color = theme.text;
+                toast.style.borderLeftColor = theme.border;
+                toast.style.boxShadow = `0 10px 30px ${theme.bg}33`; // Add subtle themed shadow
+            }
+
+            const icon = document.createElement('i');
+            icon.className = `fas ${category === 'success' ? 'fa-check-circle' : category === 'error' ? 'fa-exclamation-circle' : 'fa-info-circle'}`;
+            
+            const span = document.createElement('span');
+            span.textContent = message;
+            
+            toast.appendChild(icon);
+            toast.appendChild(span);
+            container.appendChild(toast);
+            
+            // Auto dismiss
+            setTimeout(() => {
+                toast.classList.add('fade-out');
+                setTimeout(() => {
+                    toast.remove();
+                }, 500);
+            }, 5000);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize mobile sidebar
+            initMobileSidebar();
+
+            const themeToggleBtn = document.getElementById('admin-theme-toggle');
+            const body = document.body;
+            
+            // Check LocalStorage immediately
+            if (localStorage.getItem('adminTheme') === 'dark') {
+                body.classList.add('admin-dark-mode');
+                if (themeToggleBtn) themeToggleBtn.innerHTML = '☀️ Light Mode';
+            }
+            
+            if (themeToggleBtn) {
+                themeToggleBtn.addEventListener('click', () => {
+                    body.classList.toggle('admin-dark-mode');
+                    if (body.classList.contains('admin-dark-mode')) {
+                        localStorage.setItem('adminTheme', 'dark');
+                        themeToggleBtn.innerHTML = '☀️ Light Mode';
+                    } else {
+                        localStorage.setItem('adminTheme', 'light');
+                        themeToggleBtn.innerHTML = '🌙 Dark Mode';
+                    }
+                });
+            }
+
+            const toasts = document.querySelectorAll('.toast');
+            toasts.forEach(toast => {
+                setTimeout(() => {
+                    toast.classList.add('fade-out');
+                    setTimeout(() => {
+                        toast.remove();
+                    }, 500); // Wait for transition
+                }, 5000);
+            });
+        });
+    </script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

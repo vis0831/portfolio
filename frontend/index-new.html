@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sakshi - Premium Portfolio</title>
+    
+    <!-- Meta Tags -->
+    <meta name="description" content="A premium personal portfolio and tribute to an extraordinary individual.">
+    <meta name="keywords" content="portfolio, personal, tribute, premium, elegant">
+    <meta name="author" content="Premium Portfolio">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50' y='75' font-size='60' text-anchor='middle' font-weight='bold' fill='%23333'%3ES%3C/text%3E%3C/svg%3E">
+    
+    <!-- Google Fonts - Premium Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@400;600;700&family=Playfair+Display:wght@400;600;700&family=Lora:wght@400;600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loader"></div>
+        <p>Loading...</p>
+    </div>
+
+    <!-- Navigation - FIXED NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <span class="logo-text">S</span>
+                </div>
+                
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#hero" class="nav-link">Home</a></li>
+                    <li><a href="#story" class="nav-link">Story</a></li>
+                    <li><a href="#moments" class="nav-link">Moments</a></li>
+                    <li><a href="#highlights" class="nav-link">Highlights</a></li>
+                    <li><a href="#gallery" class="nav-link">Gallery</a></li>
+                    <li><a href="#message" class="nav-link">Message</a></li>
+                </ul>
+
+                <div class="nav-controls">
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="hamburger" id="hamburger">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Section 1: Hero -->
+    <section id="hero" class="hero-section" data-color-bg="#F5F6F7" data-color-accent="#2F2F33">
+        <div class="section-bg hero-bg"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Sakshi</h1>
+                <p class="hero-subtitle">A Premium Personal Tribute</p>
+                <p class="hero-description">An elegant showcase celebrating an extraordinary individual</p>
+                <div class="scroll-indicator">
+                    <span>Explore</span>
+                    <i class="fas fa-arrow-down"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Story / About -->
+    <section id="story" class="story-section" data-color-bg="#E4DDD3" data-color-accent="#00A19B">
+        <div class="section-bg story-bg"></div>
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">The Story</h2>
+                <div class="header-accent"></div>
+            </div>
+            
+            <div class="story-grid">
+                <div class="story-card">
+                    <div class="story-card-header">Journey</div>
+                    <p class="story-text">
+                        Every person has a story worth telling. This is a collection of moments, achievements, and qualities that define who Sakshi is—a remarkable individual with a unique perspective on the world.
+                    </p>
+                </div>
+                
+                <div class="story-card">
+                    <div class="story-card-header">Character</div>
+                    <p class="story-text">
+                        Thoughtful and genuine, Sakshi brings authenticity to everything. The combination of intelligence, warmth, and creativity makes for someone truly exceptional and worth celebrating.
+                    </p>
+                </div>
+                
+                <div class="story-card">
+                    <div class="story-card-header">Influence</div>
+                    <p class="story-text">
+                        Through actions and presence, there's a quiet but undeniable positive impact. Sakshi's way of engaging with the world leaves meaningful impressions on those around.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Memories / Moments -->
+    <section id="moments" class="moments-section" data-color-bg="#2E1F26" data-color-accent="#C87740">
+        <div class="section-bg moments-bg"></div>
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Key Moments</h2>
+                <div class="header-accent"></div>
+            </div>
+            
+            <div class="moments-timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3 class="moment-title">Authenticity</h3>
+                        <p>A genuine presence that feels refreshing and real in every interaction.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3 class="moment-title">Depth</h3>
+                        <p>Thoughtful conversations that reveal layers of intelligence and insight.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3 class="moment-title">Consistency</h3>
+                        <p>Reliable in character, true to values, and dependable in all things.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3 class="moment-title">Grace</h3>
+                        <p>A composed and elegant way of moving through life with intention.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Highlights / Qualities -->
+    <section id="highlights" class="highlights-section" data-color-bg="#F7F7FF" data-color-accent="#27187E">
+        <div class="section-bg highlights-bg"></div>
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Signature Qualities</h2>
+                <div class="header-accent"></div>
+            </div>
+            
+            <div class="qualities-grid">
+                <div class="quality-card">
+                    <div class="quality-number">01</div>
+                    <h3 class="quality-title">Intellectual</h3>
+                    <p>Curious mind, thoughtful perspective, substantive insight.</p>
+                </div>
+                
+                <div class="quality-card">
+                    <div class="quality-number">02</div>
+                    <h3 class="quality-title">Creative</h3>
+                    <p>Brings originality and imagination to everything undertaken.</p>
+                </div>
+                
+                <div class="quality-card">
+                    <div class="quality-number">03</div>
+                    <h3 class="quality-title">Warm</h3>
+                    <p>Genuine kindness paired with an approachable, comfortable presence.</p>
+                </div>
+                
+                <div class="quality-card">
+                    <div class="quality-number">04</div>
+                    <h3 class="quality-title">Composed</h3>
+                    <p>Calm elegance and thoughtful poise in every situation.</p>
+                </div>
+                
+                <div class="quality-card">
+                    <div class="quality-number">05</div>
+                    <h3 class="quality-title">Driven</h3>
+                    <p>Purpose-oriented and committed to meaningful pursuits.</p>
+                </div>
+                
+                <div class="quality-card">
+                    <div class="quality-number">06</div>
+                    <h3 class="quality-title">Authentic</h3>
+                    <p>Genuinely true to self—no pretense, just real substance.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: Gallery -->
+    <section id="gallery" class="gallery-section" data-color-bg="#004643" data-color-accent="#F0EDE5">
+        <div class="section-bg gallery-bg"></div>
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Visual Moments</h2>
+                <div class="header-accent"></div>
+            </div>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <div class="gallery-image" style="background: linear-gradient(135deg, #D4A574 0%, #A0826D 100%);"></div>
+                    <p class="gallery-caption">Grace</p>
+                </div>
+                
+                <div class="gallery-item">
+                    <div class="gallery-image" style="background: linear-gradient(135deg, #88B4B8 0%, #6E9AA0 100%);"></div>
+                    <p class="gallery-caption">Serenity</p>
+                </div>
+                
+                <div class="gallery-item">
+                    <div class="gallery-image" style="background: linear-gradient(135deg, #D9C4B0 0%, #B8A096 100%);"></div>
+                    <p class="gallery-caption">Elegance</p>
+                </div>
+                
+                <div class="gallery-item">
+                    <div class="gallery-image" style="background: linear-gradient(135deg, #A69B8D 0%, #8C8176 100%);"></div>
+                    <p class="gallery-caption">Essence</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 6: Message -->
+    <section id="message" class="message-section" data-color-bg="#381932" data-color-accent="#FFF3E6">
+        <div class="section-bg message-bg"></div>
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">A Reflection</h2>
+                <div class="header-accent"></div>
+            </div>
+            
+            <div class="letter-wrapper">
+                <div class="letter-content">
+                    <p class="letter-paragraph">
+                        This portfolio is created to celebrate someone truly exceptional. It's a recognition of qualities that often go unspoken—the thoughtfulness, the intelligence, the genuine warmth that defines character.
+                    </p>
+                    <p class="letter-paragraph">
+                        In a world that often feels superficial, authenticity stands out. And Sakshi embodies that authenticity in every interaction—a quiet strength paired with undeniable grace.
+                    </p>
+                    <p class="letter-paragraph">
+                        This tribute exists as a permanent record of appreciation. A reminder that extraordinary individuals deserve to be celebrated, not just for what they achieve, but for who they fundamentally are.
+                    </p>
+                    <p class="letter-paragraph">
+                        Here's to continued growth, meaningful moments, and a future as bright as the character that defines it.
+                    </p>
+                    <p class="signature">With sincere appreciation,</p>
+                    <p class="signature-name">A Thoughtful Admirer</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 7: Closing / Footer -->
+    <section id="closing" class="closing-section" data-color-bg="#F5F6F7" data-color-accent="#2F2F33">
+        <div class="section-bg closing-bg"></div>
+        <div class="container">
+            <div class="closing-content">
+                <h2 class="closing-title">Thank You</h2>
+                <p class="closing-subtitle">For being exactly who you are</p>
+                <div class="closing-footer">
+                    <p>This portfolio will forever be a testament to an extraordinary person.</p>
+                    <p style="margin-top: 2rem; opacity: 0.7; font-size: 0.9rem;">© 2024 Premium Portfolio. Crafted with intention.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- JavaScript Files -->
+    <script src="js/utils.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/animations.js"></script>
+</body>
+</html>
